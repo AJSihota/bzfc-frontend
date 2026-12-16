@@ -97,6 +97,8 @@ function Main(props) {
               circular
               size="large"
               icon="user"
+              aria-label="Copy selected account address"
+              title="Copy selected account address"
               color={currentAccount ? 'green' : 'red'}
             />
           </CopyToClipboard>
@@ -104,6 +106,7 @@ function Main(props) {
             search
             selection
             clearable
+            aria-label="Select account"
             placeholder="Select an account"
             options={keyringOptions}
             onChange={(_, dropdown) => {

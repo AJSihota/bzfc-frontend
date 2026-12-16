@@ -69,6 +69,8 @@ export default function Main(props) {
                       size="mini"
                       color="blue"
                       icon="copy outline"
+                      aria-label={`Copy ${account.meta.name} address`}
+                      title={`Copy ${account.meta.name} address`}
                     />
                   </CopyToClipboard>
                 </Table.Cell>
