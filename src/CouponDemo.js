@@ -22,7 +22,7 @@ const DEMO_STEPS = [
     title: 'Register',
     description: 'Register as a vendor',
     icon: 'user plus',
-    color: '#e94560',
+    color: '#f2546e',
   },
   {
     key: 'approve',
@@ -36,7 +36,9 @@ const DEMO_STEPS = [
     title: 'Create',
     description: 'Create coupon series',
     icon: 'ticket',
-    color: '#0f3460',
+    // #0f3460 measured 1.36:1 against the #1a1a2e step background (invisible);
+    // this blue-violet keeps the active step readable at 7.12:1.
+    color: '#8ea2ff',
   },
   {
     key: 'issue',
@@ -86,6 +88,8 @@ function TxStatusMessage({ status, successHeader }) {
       positive={success}
       negative={failure}
       info={!success && !failure}
+      role="status"
+      aria-live="polite"
       style={{ marginTop: '1rem' }}
     >
       <Message.Header>
@@ -402,7 +406,8 @@ function IssueCoupons({ onNext }) {
   )
 }
 
-function TransferCoupons({ onNext }) {  const { keyring } = useSubstrateState()
+function TransferCoupons({ onNext }) {
+  const { keyring } = useSubstrateState()
   const charlieAddress = getKeyringAccountAddress(keyring, 'charlie')
   const [seriesId, setSeriesId] = useState(0)
   const [recipient, setRecipient] = useState('')

@@ -98,11 +98,13 @@ body {
 }
 
 .ui.primary.button {
-  background: var(--bzfc-primary) !important;
+  /* #d63050 keeps white button text at 4.78:1 (WCAG AA); the brand
+     --bzfc-primary (#e94560) only reaches 3.83:1. */
+  background: #d63050 !important;
 }
 
 .ui.primary.button:hover {
-  background: #d63050 !important;
+  background: #b82842 !important;
 }
 
 .ui.basic.button {
@@ -242,6 +244,12 @@ h1, h2, h3, h4, h5 {
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connection-status .dot {
+    animation: none;
+  }
 }
 
 /* Icons in cards */

@@ -186,6 +186,16 @@ export default function CustomerWallet() {
                 key={t.key}
                 inverted
                 onClick={() => setActiveKey(t.key)}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isActive}
+                aria-label={`Select ${t.name || t.key} balance`}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setActiveKey(t.key)
+                  }
+                }}
                 style={{
                   cursor: 'pointer',
                   marginTop: '0.75rem',
@@ -227,6 +237,8 @@ export default function CustomerWallet() {
                 <Icon name="store" /> Spend at merchant (sends back to The Pub):
               </div>
               <Input
+                aria-label="Merchant address"
+                placeholder="Merchant address"
                 value={merchant}
                 onChange={(_, d) => setMerchant(d.value)}
                 size="small"
@@ -235,6 +247,8 @@ export default function CustomerWallet() {
               <Input
                 type="number"
                 min="1"
+                aria-label="Amount to spend"
+                placeholder="Amount"
                 value={redeemAmount}
                 onChange={(_, d) => setRedeemAmount(d.value)}
                 size="small"
@@ -269,6 +283,8 @@ export default function CustomerWallet() {
               <Input
                 type="number"
                 min="1"
+                aria-label="Number of coupons to redeem"
+                placeholder="Amount"
                 value={redeemAmount}
                 onChange={(_, d) => setRedeemAmount(d.value)}
                 size="small"

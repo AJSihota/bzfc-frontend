@@ -64,6 +64,8 @@ function Main(props) {
         color="grey"
         floated="right"
         icon="erase"
+        aria-label="Clear event feed"
+        title="Clear event feed"
         onClick={_ => setEventFeed([])}
       />
       <Feed
